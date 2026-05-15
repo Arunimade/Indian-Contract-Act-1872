@@ -1,0 +1,410 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:#f7f5f0;color:var(--color-text-primary)}
+.app{max-width:900px;margin:0 auto;padding:1.5rem 1rem}
+.hero{background:#fff;border-radius:16px;border:0.5px solid #e0ddd6;padding:2rem 2rem 1.5rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#3C3489,#0C447C,#085041)}
+.hero h1{font-size:22px;font-weight:500;color:#26215C;margin-bottom:6px}
+.hero p{font-size:14px;color:var(--color-text-secondary);line-height:1.6;max-width:600px}
+.badge-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:1rem}
+.badge{font-size:12px;padding:4px 12px;border-radius:20px;font-weight:500}
+.badge-purple{background:#EEEDFE;color:#3C3489}
+.badge-blue{background:#E6F1FB;color:#0C447C}
+.badge-teal{background:#E1F5EE;color:#085041}
+.badge-amber{background:#FAEEDA;color:#633806}
+.search-bar{background:#fff;border-radius:12px;border:0.5px solid #e0ddd6;padding:12px 16px;display:flex;align-items:center;gap:10px;margin-bottom:1.5rem}
+.search-bar input{border:none;outline:none;flex:1;font-size:15px;background:transparent;color:var(--color-text-primary);font-family:var(--font-sans)}
+.search-bar input::placeholder{color:#aaa}
+.search-bar i{font-size:18px;color:#888}
+.nav-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.5rem}
+.tab{padding:8px 16px;border-radius:8px;border:0.5px solid #e0ddd6;font-size:13px;cursor:pointer;background:#fff;color:var(--color-text-secondary);transition:all 0.15s;font-family:var(--font-sans)}
+.tab.active{background:#EEEDFE;border-color:#AFA9EC;color:#26215C;font-weight:500}
+.tab:hover:not(.active){background:#f7f5f0}
+.section-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:1.5rem}
+.card{background:#fff;border-radius:12px;border:0.5px solid #e0ddd6;padding:1.25rem;cursor:pointer;transition:all 0.15s}
+.card:hover{border-color:#AFA9EC;transform:translateY(-1px)}
+.card.expanded{border-color:#AFA9EC;background:#fdfcff}
+.card-header{display:flex;align-items:flex-start;gap:12px}
+.card-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon-purple{background:#EEEDFE;color:#3C3489}
+.icon-blue{background:#E6F1FB;color:#185FA5}
+.icon-teal{background:#E1F5EE;color:#0F6E56}
+.icon-amber{background:#FAEEDA;color:#854F0B}
+.icon-coral{background:#FAECE7;color:#993C1D}
+.card-title{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.card-subtitle{font-size:12px;color:var(--color-text-secondary)}
+.card-body{margin-top:1rem;padding-top:1rem;border-top:0.5px solid #e0ddd6;font-size:13px;line-height:1.7;color:var(--color-text-secondary);display:none}
+.card.expanded .card-body{display:block}
+.card-body ul{margin-left:1.2rem;margin-top:6px}
+.card-body li{margin-bottom:4px}
+.card-body strong{color:var(--color-text-primary);font-weight:500}
+.section-tag{font-size:11px;background:#f7f5f0;color:#888;padding:2px 8px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.chevron{margin-left:auto;font-size:16px;color:#aaa;transition:transform 0.2s;flex-shrink:0}
+.card.expanded .chevron{transform:rotate(180deg)}
+.timeline{background:#fff;border-radius:12px;border:0.5px solid #e0ddd6;padding:1.5rem;margin-bottom:1.5rem}
+.timeline h2{font-size:16px;font-weight:500;margin-bottom:1.25rem;color:var(--color-text-primary)}
+.tl-item{display:flex;gap:16px;margin-bottom:1.25rem;position:relative}
+.tl-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;font-weight:500}
+.tl-line{position:absolute;left:15px;top:32px;bottom:-20px;width:1px;background:#e0ddd6}
+.tl-item:last-child .tl-line{display:none}
+.tl-content h3{font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.tl-content p{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.tl-year{font-size:11px;color:#aaa;margin-bottom:4px}
+.quiz-box{background:#fff;border-radius:12px;border:0.5px solid #e0ddd6;padding:1.5rem;margin-bottom:1.5rem}
+.quiz-box h2{font-size:16px;font-weight:500;margin-bottom:1rem}
+.q-text{font-size:14px;font-weight:500;margin-bottom:1rem;line-height:1.6}
+.q-options{display:flex;flex-direction:column;gap:8px}
+.q-opt{padding:10px 14px;border-radius:8px;border:0.5px solid #e0ddd6;font-size:13px;cursor:pointer;transition:all 0.15s;background:#fafaf9;text-align:left;font-family:var(--font-sans);color:var(--color-text-primary)}
+.q-opt:hover{border-color:#AFA9EC;background:#EEEDFE}
+.q-opt.correct{background:#EAF3DE;border-color:#639922;color:#27500A}
+.q-opt.wrong{background:#FCEBEB;border-color:#E24B4A;color:#501313}
+.q-result{margin-top:1rem;font-size:13px;padding:10px 14px;border-radius:8px;display:none}
+.result-correct{background:#EAF3DE;color:#27500A}
+.result-wrong{background:#FCEBEB;color:#501313}
+.next-btn{margin-top:12px;padding:8px 20px;border-radius:8px;border:0.5px solid #e0ddd6;font-size:13px;cursor:pointer;background:#EEEDFE;color:#26215C;font-weight:500;font-family:var(--font-sans)}
+.glossary-list{display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem}
+.gl-item{background:#fff;border-radius:10px;border:0.5px solid #e0ddd6;padding:1rem 1.25rem}
+.gl-term{font-size:14px;font-weight:500;color:#26215C;margin-bottom:4px}
+.gl-def{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.gl-sec{font-size:11px;color:#aaa;margin-top:4px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.5rem}
+.stat-card{background:#fff;border-radius:10px;border:0.5px solid #e0ddd6;padding:1rem;text-align:center}
+.stat-num{font-size:22px;font-weight:500;color:#26215C;margin-bottom:4px}
+.stat-label{font-size:11px;color:var(--color-text-secondary)}
+.amend-card{background:#fff;border-radius:12px;border:0.5px solid #e0ddd6;padding:1.25rem;margin-bottom:10px}
+.amend-year{font-size:12px;font-weight:500;color:#185FA5;margin-bottom:6px}
+.amend-title{font-size:14px;font-weight:500;margin-bottom:6px}
+.amend-desc{font-size:13px;color:var(--color-text-secondary);line-height:1.6}
+.hidden{display:none}
+.no-result{text-align:center;padding:2rem;color:var(--color-text-secondary);font-size:14px}
+.section-label{font-size:12px;font-weight:500;color:#888;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:10px}
+</style>
+
+<div class="app">
+  <h2 class="sr-only">Indian Contract Act 1872 — interactive legal reference guide</h2>
+
+  <div class="hero">
+    <h1>Indian Contract Act, 1872</h1>
+    <p>A complete interactive guide to India's foundational contract law — covering all sections, key amendments including the Mediation Act 2023, definitions, and essential concepts.</p>
+    <div class="badge-row">
+      <span class="badge badge-purple">Act No. 9 of 1872</span>
+      <span class="badge badge-blue">In force since 1 Sep 1872</span>
+      <span class="badge badge-teal">Amended by Mediation Act 2023</span>
+      <span class="badge badge-amber">Applicable across all Indian states</span>
+    </div>
+  </div>
+
+  <div class="search-bar">
+    <i class="ti ti-search" aria-hidden="true"></i>
+    <input type="text" id="searchInput" placeholder="Search sections, terms, concepts..." oninput="handleSearch(this.value)">
+    <i class="ti ti-x" aria-hidden="true" style="cursor:pointer;display:none" id="clearIcon" onclick="clearSearch()"></i>
+  </div>
+
+  <div class="nav-tabs" id="navTabs">
+    <button class="tab active" onclick="showTab('overview')"><i class="ti ti-layout-grid" aria-hidden="true"></i> Overview</button>
+    <button class="tab" onclick="showTab('sections')"><i class="ti ti-book" aria-hidden="true"></i> Sections</button>
+    <button class="tab" onclick="showTab('amendments')"><i class="ti ti-file-diff" aria-hidden="true"></i> Amendments</button>
+    <button class="tab" onclick="showTab('glossary')"><i class="ti ti-abc" aria-hidden="true"></i> Glossary</button>
+    <button class="tab" onclick="showTab('quiz')"><i class="ti ti-checklist" aria-hidden="true"></i> Quick Quiz</button>
+  </div>
+
+  <div id="searchResults" class="hidden"></div>
+
+  <div id="tab-overview">
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">75</div><div class="stat-label">Active sections</div></div>
+      <div class="stat-card"><div class="stat-num">1872</div><div class="stat-label">Year enacted</div></div>
+      <div class="stat-card"><div class="stat-num">2023</div><div class="stat-label">Last amended</div></div>
+      <div class="stat-card"><div class="stat-num">28+</div><div class="stat-label">States covered</div></div>
+    </div>
+    <div class="section-label">Key parts of the act</div>
+    <div class="section-grid" id="overviewCards"></div>
+    <div class="timeline">
+      <h2>Legislative timeline</h2>
+      <div id="timelineItems"></div>
+    </div>
+  </div>
+
+  <div id="tab-sections" class="hidden">
+    <div class="section-label">All sections — click to expand</div>
+    <div id="sectionCards"></div>
+  </div>
+
+  <div id="tab-amendments" class="hidden">
+    <div class="section-label">Amendments &amp; updates</div>
+    <div id="amendmentCards"></div>
+  </div>
+
+  <div id="tab-glossary" class="hidden">
+    <div class="section-label">Legal definitions &amp; key terms</div>
+    <div class="glossary-list" id="glossaryList"></div>
+  </div>
+
+  <div id="tab-quiz" class="hidden">
+    <div class="quiz-box">
+      <h2><i class="ti ti-checklist" aria-hidden="true"></i> Test your knowledge</h2>
+      <div class="q-text" id="qText"></div>
+      <div class="q-options" id="qOptions"></div>
+      <div class="q-result" id="qResult"></div>
+      <div style="display:flex;align-items:center;gap:12px;margin-top:12px">
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()" style="display:none">Next question →</button>
+        <span style="font-size:12px;color:#aaa" id="qCounter"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const data = {
+  overviewCards:[
+    {icon:"ti-file-text",iconClass:"icon-purple",title:"General principles",subtitle:"Sections 1–75",tag:"Part I",body:"Covers offer, acceptance, consideration, free consent, capacity to contract, legality of object, and void agreements. These are the foundational building blocks of every valid contract in India."},
+    {icon:"ti-handshake",iconClass:"icon-blue",title:"Contracts of indemnity & guarantee",subtitle:"Sections 124–147",tag:"Part II",body:"<strong>Indemnity (S.124–125):</strong> One party promises to save the other from loss. <strong>Guarantee (S.126–147):</strong> A surety promises to perform the obligation if the principal debtor defaults. Includes continuing guarantees, rights of surety, and discharge."},
+    {icon:"ti-building-bank",iconClass:"icon-teal",title:"Bailment & pledge",subtitle:"Sections 148–181",tag:"Part III",body:"<strong>Bailment (S.148):</strong> Delivery of goods for a purpose, to be returned or disposed of per directions. <strong>Pledge (S.172):</strong> Bailment of goods as security for a debt. Covers duties of bailor/bailee, finder of goods, and rights of pledgor/pledgee."},
+    {icon:"ti-user-check",iconClass:"icon-amber",title:"Agency",subtitle:"Sections 182–238",tag:"Part IV",body:"An agent acts on behalf of the principal. Covers creation of agency, ratification, scope of agent's authority, duties and rights of agent and principal, termination of agency, and sub-agents."},
+    {icon:"ti-scale",iconClass:"icon-coral",title:"Breach & remedies",subtitle:"Sections 73–75",tag:"Part I",body:"<strong>S.73:</strong> Compensation for loss arising from breach — the aggrieved party can claim damages that naturally arose in the usual course. <strong>S.74:</strong> Liquidated damages / penalty. <strong>S.75:</strong> Party rightfully rescinding a contract is entitled to compensation."},
+    {icon:"ti-arrows-exchange",iconClass:"icon-purple",title:"Void & voidable contracts",subtitle:"Sections 10–30",tag:"Part I",body:"<strong>Void (S.2(j)):</strong> Not enforceable by law from inception or after an event. <strong>Voidable (S.2(i)):</strong> Enforceable at the option of one party. Covers coercion, undue influence, fraud, misrepresentation, and mistake."},
+  ],
+  sections:[
+    {sec:"S.2",title:"Definitions",tag:"Preliminary",body:"Defines core terms: <strong>Proposal (offer)</strong>, <strong>Promise</strong>, <strong>Promisor & Promisee</strong>, <strong>Consideration</strong>, <strong>Agreement</strong> (every promise forming consideration for each other), <strong>Reciprocal promises</strong>, <strong>Void agreement</strong>, <strong>Contract</strong>, <strong>Voidable contract</strong>, <strong>Void contract</strong>."},
+    {sec:"S.10",title:"What agreements are contracts",tag:"Essentials",body:"An agreement is a contract if made by free consent of parties competent to contract, for a lawful consideration and object, and not expressly declared void. Key essentials: offer + acceptance, free consent, competency, lawful consideration, lawful object."},
+    {sec:"S.11",title:"Competency to contract",tag:"Capacity",body:"Every person is competent to contract who: (1) is of the age of majority (18 years), (2) is of sound mind, and (3) is not disqualified from contracting by any law. Contracts by minors are void ab initio (Mohori Bibee v Dharmodas Ghosh, 1903 PC)."},
+    {sec:"S.13",title:"Consent defined",tag:"Consent",body:"Two or more persons are said to consent when they agree upon the same thing in the same sense — <em>consensus ad idem</em>. This is the foundation of free consent."},
+    {sec:"S.14",title:"Free consent",tag:"Consent",body:"Consent is free when not caused by: (1) Coercion (S.15), (2) Undue influence (S.16), (3) Fraud (S.17), (4) Misrepresentation (S.18), (5) Mistake (S.20/21/22). A contract without free consent is voidable at the option of the aggrieved party."},
+    {sec:"S.15",title:"Coercion",tag:"Consent",body:"Committing or threatening to commit any act forbidden by the Indian Penal Code, or unlawfully detaining property, to cause any person to enter into an agreement. Coercion makes the contract voidable. Even acts done against third parties count."},
+    {sec:"S.16",title:"Undue influence",tag:"Consent",body:"A contract is induced by undue influence where one party is in a position to dominate the will of the other and uses that position to obtain an unfair advantage. Includes relationships of trust, authority, or mental distress."},
+    {sec:"S.17",title:"Fraud",tag:"Consent",body:"Fraud includes: (1) false suggestion of fact by one who does not believe it to be true, (2) active concealment of fact, (3) a promise made without intention of performing it, (4) any other act fitted to deceive. Silence is generally not fraud unless there is a duty to speak."},
+    {sec:"S.18",title:"Misrepresentation",tag:"Consent",body:"An innocent false statement of fact that induces a contract. Unlike fraud, there is no dishonest intent. Remedy is rescission only — no damages unless fraud is also proven. Includes breach of duty that gains advantage without intent to deceive."},
+    {sec:"S.20",title:"Agreement void where both parties under mistake",tag:"Mistake",body:"Where both parties to an agreement are under a mistake as to a matter of fact essential to the agreement, the agreement is void. Unilateral mistake (only one party) does not generally void the contract."},
+    {sec:"S.23",title:"Lawful consideration and object",tag:"Legality",body:"Consideration or object is lawful unless: forbidden by law, would defeat any law, fraudulent, involves injury to person or property, the court regards it as immoral or opposed to public policy. An agreement with an unlawful consideration or object is void."},
+    {sec:"S.24",title:"Agreement void if considerations unlawful in part",tag:"Legality",body:"If any part of a single consideration for one or more objects, or any one of several considerations for a single object, is unlawful, the agreement is void."},
+    {sec:"S.25",title:"Agreement without consideration void",tag:"Consideration",body:"An agreement without consideration is void, with three exceptions: (1) natural love & affection (registered document), (2) promise to compensate for past voluntary act, (3) promise to pay a time-barred debt (in writing)."},
+    {sec:"S.26",title:"Agreement in restraint of marriage void",tag:"Public Policy",body:"Every agreement in restraint of the marriage of any person, other than a minor, is void. However, partial restraints may be valid if reasonable."},
+    {sec:"S.27",title:"Agreement in restraint of trade void",tag:"Public Policy",body:"Every agreement by which anyone is restrained from exercising a lawful profession, trade, or business is void. Exceptions: sale of goodwill, partnership dissolution, service agreements with reasonable limits."},
+    {sec:"S.28",title:"Agreements in restraint of legal proceedings void",tag:"Public Policy",body:"Agreements that restrict a party's right to enforce their legal rights through courts are void. This protects access to justice as a fundamental right."},
+    {sec:"S.29",title:"Agreements void for uncertainty",tag:"Void agreements",body:"Agreements whose meaning is not certain or capable of being made certain are void. Example: A agrees to sell B 'a hundred tons of oil' — if no type of oil is specified and there is no course of dealing, this may be void for uncertainty."},
+    {sec:"S.37",title:"Obligation to perform",tag:"Performance",body:"Parties to a contract must either perform or offer to perform their respective promises, unless such performance is dispensed with or excused under provisions of the Act or other law."},
+    {sec:"S.56",title:"Agreement to do impossible act — Frustration",tag:"Performance",body:"An agreement to do an act impossible in itself is void. A contract becomes void when the act becomes subsequently impossible or unlawful due to an event the promisor could not prevent. This is the doctrine of <strong>frustration of contract</strong>."},
+    {sec:"S.62",title:"Effect of novation, rescission & alteration",tag:"Discharge",body:"If parties agree to substitute a new contract, rescind, or alter the original, the original contract need not be performed. This covers novation (new parties or terms), rescission (cancellation), and alteration (change of terms)."},
+    {sec:"S.68",title:"Claim for necessaries supplied to incapable person",tag:"Quasi-contracts",body:"If necessaries are supplied to a person incapable of contracting (minor, lunatic), the supplier can recover from the incapable person's property — but not as a contractual liability, as a quasi-contractual one."},
+    {sec:"S.73",title:"Compensation for loss due to breach",tag:"Remedies",body:"When a contract is broken, the party suffering the breach can receive compensation for loss or damage that naturally arose in the usual course or which the parties knew when making the contract as the probable result of breach. Remote or indirect losses are not recoverable."},
+    {sec:"S.74",title:"Compensation for breach when penalty is stipulated",tag:"Remedies",body:"When a sum is named or a penalty stipulated, the party complaining of breach is entitled to receive reasonable compensation not exceeding the amount named. Courts will not allow a 'penalty' beyond the actual loss even if stipulated."},
+    {sec:"S.124",title:"Contract of indemnity defined",tag:"Indemnity",body:"A contract by which one party promises to save the other from loss caused by the promisor's own conduct or the conduct of any other person. The indemnified party (indemnity-holder) can recover all damages, costs, and sums they were compelled to pay."},
+    {sec:"S.126",title:"Contract of guarantee defined",tag:"Guarantee",body:"A contract to perform the promise or discharge the liability of a third person (principal debtor) in case of his default. Involves three parties: <strong>Creditor, Principal Debtor, Surety</strong>. A guarantee may be oral or written."},
+    {sec:"S.148",title:"Bailment defined",tag:"Bailment",body:"Delivery of goods by one person to another for some purpose, upon a contract that they shall be returned or otherwise disposed of according to the directions of the person delivering them. Requires: delivery, purpose, and agreement to return."},
+    {sec:"S.172",title:"Pledge defined",tag:"Pledge",body:"Bailment of goods as security for payment of a debt or performance of a promise. The pledger remains owner; the pledgee has the right to retain until payment, to sell on reasonable notice after default."},
+    {sec:"S.182",title:"Agent and principal defined",tag:"Agency",body:"An <strong>agent</strong> is a person employed to do any act for another or to represent another in dealings with third persons. The person for whom such act is done is called the <strong>principal</strong>. Consideration is not necessary to create agency."},
+    {sec:"S.188",title:"Extent of agent's authority",tag:"Agency",body:"An agent's authority includes all acts incidental to carrying out the principal's directions. An agent in an emergency has authority to do all acts reasonably necessary to protect the principal from loss."},
+  ],
+  amendments:[
+    {year:"1872",title:"Original enactment",desc:"The Indian Contract Act came into force on 1 September 1872 as Act No. 9 of 1872, consolidating the law of contracts in British India with 266 original sections."},
+    {year:"1930",title:"Sale of Goods Act separated",desc:"Sections 76–123 (Chapter 8–10) covering contracts for the sale of goods were repealed and re-enacted as the separate Sale of Goods Act, 1930."},
+    {year:"1932",title:"Partnership Act separated",desc:"Sections 239–266 (Chapter 11) dealing with contracts relating to partnership were repealed and replaced by the Indian Partnership Act, 1932."},
+    {year:"1997",title:"Arbitration & Conciliation Act",desc:"The Arbitration and Conciliation Act, 1996 introduced arbitration as a mainstream alternative dispute resolution mechanism, impacting how contract disputes are resolved outside courts."},
+    {year:"2000",title:"IT Act — digital contracts recognised",desc:"The Information Technology Act, 2000 granted legal recognition to electronic contracts, digital signatures, and e-commerce transactions, extending the Indian Contract Act to the digital domain."},
+    {year:"2016",title:"Section 55 amendment",desc:"Amendment to Section 55 (time as essence of contract) — the third paragraph was modified: for 'unless at the time of such acceptance he gives notice to the promisor of his intention to do so', the words 'where at the time of such acceptance he has waived his right to do so' were substituted."},
+    {year:"2023",title:"Mediation Act, 2023 (No. 32 of 2023)",desc:"The most recent amendment, dated 15 September 2023. Introduced mediation as a statutory, structured pre-litigation dispute resolution process. Contractual parties may now refer disputes to mediation. Mediated settlement agreements are final, binding, and enforceable as court decrees. This directly strengthens the dispute resolution framework underpinning the Indian Contract Act."},
+  ],
+  glossary:[
+    {term:"Proposal (Offer)",sec:"S.2(a)",def:"When one person signifies to another his willingness to do or abstain from doing anything, with a view to obtaining the assent of the other to such act or abstinence, he is said to make a proposal."},
+    {term:"Acceptance",sec:"S.2(b)",def:"When the person to whom the proposal is made signifies his assent thereto, the proposal is said to be accepted. A proposal when accepted becomes a promise. Acceptance must be absolute, unconditional, and communicated."},
+    {term:"Consideration",sec:"S.2(d)",def:"When, at the desire of the promisor, the promisee or any other person has done, abstains from doing, or does or abstains from doing something — such act, abstinence or promise is called consideration for the promise."},
+    {term:"Agreement",sec:"S.2(e)",def:"Every promise and every set of promises forming the consideration for each other is an agreement. An agreement = offer + acceptance."},
+    {term:"Contract",sec:"S.2(h)",def:"An agreement enforceable by law. Contract = Agreement + Enforceability. All contracts are agreements, but not all agreements are contracts."},
+    {term:"Void agreement",sec:"S.2(g)",def:"An agreement not enforceable by law is said to be void. It is void from the beginning (void ab initio) or may become void after formation due to a subsequent event."},
+    {term:"Voidable contract",sec:"S.2(i)",def:"An agreement which is enforceable by law at the option of one or more parties thereto, but not at the option of the other or others, is a voidable contract."},
+    {term:"Contingent contract",sec:"S.31",def:"A contract to do or not to do something, if some event collateral to such contract does or does not happen. Example: a contract of insurance is a contingent contract."},
+    {term:"Quasi-contract",sec:"S.68–72",def:"Obligations resembling contractual obligations imposed by law without any agreement between parties, to prevent unjust enrichment. Also called restitutionary obligations."},
+    {term:"Novation",sec:"S.62",def:"Substitution of a new contract in place of the old one. The old contract is discharged and the new one must be performed. Requires consent of all original parties."},
+    {term:"Frustration",sec:"S.56",def:"When performance of a contract becomes impossible or unlawful due to a supervening event that neither party could prevent, the contract becomes void. This is the doctrine of frustration (force majeure in practice)."},
+    {term:"Surety",sec:"S.126",def:"A person who gives the guarantee in a contract of guarantee. The surety's liability is co-extensive with that of the principal debtor unless otherwise provided."},
+    {term:"Bailee",sec:"S.148",def:"The person to whom goods are delivered in a bailment. A bailee must take reasonable care of the goods and return them when the purpose is accomplished."},
+    {term:"Agent",sec:"S.182",def:"A person employed to act for another (the principal) in dealings with third parties. An agent can bind the principal within the scope of actual, implied, or apparent authority."},
+    {term:"Lien",sec:"S.170–171",def:"A right to retain possession of property belonging to another person until a debt or obligation is discharged. A bailee has a particular lien; certain professionals (attorneys, bankers) have a general lien."},
+    {term:"Indemnity holder",sec:"S.124",def:"The party who is protected from loss under a contract of indemnity. They can recover damages, costs, and sums they were compelled to pay in any suit connected with the subject of the indemnity."},
+  ],
+  quiz:[
+    {q:"Under the Indian Contract Act, what is the minimum age to enter into a valid contract?",opts:["16 years","18 years","21 years","No minimum age"],ans:1,exp:"Section 11 states that every person is competent to contract who has attained the age of majority under the Indian Majority Act (18 years), is of sound mind, and is not disqualified by law."},
+    {q:"Which section defines 'Contract' under the Indian Contract Act, 1872?",opts:["S.2(e)","S.2(g)","S.2(h)","S.10"],ans:2,exp:"Section 2(h) defines a contract as 'an agreement enforceable by law'. Section 2(e) defines an agreement, and Section 10 explains what makes an agreement a contract."},
+    {q:"A contract is said to be void when:",opts:["One party can cancel it","It is not enforceable by law","It involves consideration","It is in writing"],ans:1,exp:"Section 2(g) defines a void agreement as 'an agreement not enforceable by law'. A voidable contract (S.2(i)) is one where only one party has the option to cancel it."},
+    {q:"Which doctrine applies when performance of a contract becomes impossible due to a supervening event?",opts:["Doctrine of privity","Doctrine of frustration","Doctrine of subrogation","Doctrine of agency"],ans:1,exp:"Section 56 embodies the doctrine of frustration — a contract becomes void when performance becomes impossible or unlawful due to a subsequent event that neither party could prevent."},
+    {q:"The Mediation Act, 2023 primarily affects the Indian Contract Act by:",opts:["Making all contracts require mediation clauses","Providing statutory backing for mediation as a dispute resolution mechanism","Repealing Section 73","Making oral contracts illegal"],ans:1,exp:"The Mediation Act, 2023 (No. 32 of 2023) introduced structured pre-litigation mediation. Mediated settlement agreements are enforceable as court decrees, strengthening contractual dispute resolution."},
+    {q:"Which of the following is NOT a cause that vitiates free consent?",opts:["Coercion","Fraud","Consideration","Undue influence"],ans:2,exp:"Section 14 lists five factors that vitiate free consent: coercion (S.15), undue influence (S.16), fraud (S.17), misrepresentation (S.18), and mistake (S.20). Consideration is an essential element of a valid contract, not a defect in consent."},
+    {q:"A contract of guarantee involves how many parties?",opts:["Two","Three","Four","Any number"],ans:1,exp:"Section 126 establishes three parties in a guarantee: the Creditor (who lends/gives credit), the Principal Debtor (who owes the primary obligation), and the Surety (who guarantees performance if the debtor defaults)."},
+    {q:"Under Section 25, an agreement without consideration is generally:",opts:["Valid","Voidable","Void","Illegal"],ans:2,exp:"Section 25 states that an agreement without consideration is void, subject to three exceptions: natural love and affection (in writing and registered), past voluntary services, and time-barred debts (in writing)."},
+  ],
+  timeline:[
+    {year:"1872",title:"Indian Contract Act enacted",desc:"Passed as Act No. 9 of 1872 during British India, came into force on 1 September 1872. Consolidated 266 sections on contract law.",color:"icon-purple"},
+    {year:"1930",title:"Sale of Goods Act separated",desc:"Sale of goods provisions (Ss. 76–123) carved out into the Sale of Goods Act, 1930.",color:"icon-blue"},
+    {year:"1932",title:"Partnership provisions separated",desc:"Partnership law (Ss. 239–266) moved to the Indian Partnership Act, 1932.",color:"icon-blue"},
+    {year:"2000",title:"Digital contracts recognised",desc:"IT Act, 2000 extended contract law to cover electronic agreements and digital signatures.",color:"icon-teal"},
+    {year:"2016",title:"Section 55 amended",desc:"Clarification of waiver of right in contracts where time is of the essence.",color:"icon-amber"},
+    {year:"2023",title:"Mediation Act, 2023",desc:"Introduced statutory pre-litigation mediation. Mediated settlements enforceable as decrees.",color:"icon-coral"},
+  ]
+};
+
+let currentTab='overview';
+let currentQ=0;
+let answered=false;
+let score=0;
+
+function showTab(tab){
+  ['overview','sections','amendments','glossary','quiz'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.add('hidden');
+  });
+  document.getElementById('tab-'+tab).classList.remove('hidden');
+  document.querySelectorAll('.tab').forEach((el,i)=>{
+    el.classList.remove('active');
+    if(['overview','sections','amendments','glossary','quiz'][i]===tab) el.classList.add('active');
+  });
+  currentTab=tab;
+  document.getElementById('searchResults').classList.add('hidden');
+  document.getElementById('searchInput').value='';
+  document.getElementById('clearIcon').style.display='none';
+  if(tab==='quiz') loadQuestion();
+}
+
+function toggleCard(id){
+  const el=document.getElementById(id);
+  el.classList.toggle('expanded');
+}
+
+function buildOverview(){
+  const grid=document.getElementById('overviewCards');
+  grid.innerHTML=data.overviewCards.map((c,i)=>`
+    <div class="card" id="ov${i}" onclick="toggleCard('ov${i}')">
+      <div class="card-header">
+        <div class="card-icon ${c.iconClass}"><i class="ti ${c.icon}" aria-hidden="true" style="font-size:18px"></i></div>
+        <div style="flex:1"><div class="section-tag">${c.tag}</div><div class="card-title">${c.title}</div><div class="card-subtitle">${c.subtitle}</div></div>
+        <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+      </div>
+      <div class="card-body">${c.body}</div>
+    </div>`).join('');
+
+  const tl=document.getElementById('timelineItems');
+  tl.innerHTML=data.timeline.map((t,i)=>`
+    <div class="tl-item">
+      <div style="position:relative">
+        <div class="tl-dot ${t.color}" style="font-size:11px;font-weight:500">${t.year}</div>
+        ${i<data.timeline.length-1?'<div class="tl-line"></div>':''}
+      </div>
+      <div class="tl-content">
+        <div class="tl-content h3" style="font-size:14px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px">${t.title}</div>
+        <p style="font-size:13px;color:var(--color-text-secondary);line-height:1.6">${t.desc}</p>
+      </div>
+    </div>`).join('');
+}
+
+function buildSections(){
+  const el=document.getElementById('sectionCards');
+  const iconColors=['icon-purple','icon-blue','icon-teal','icon-amber','icon-coral'];
+  el.innerHTML=data.sections.map((s,i)=>`
+    <div class="card" id="sec${i}" onclick="toggleCard('sec${i}')" style="margin-bottom:10px">
+      <div class="card-header">
+        <div class="card-icon ${iconColors[i%5]}"><i class="ti ti-book-2" aria-hidden="true" style="font-size:16px"></i></div>
+        <div style="flex:1"><div class="section-tag">${s.tag}</div><div class="card-title">${s.sec} — ${s.title}</div></div>
+        <i class="ti ti-chevron-down chevron" aria-hidden="true"></i>
+      </div>
+      <div class="card-body">${s.body}</div>
+    </div>`).join('');
+}
+
+function buildAmendments(){
+  const el=document.getElementById('amendmentCards');
+  el.innerHTML=data.amendments.map(a=>`
+    <div class="amend-card">
+      <div class="amend-year"><i class="ti ti-calendar-event" aria-hidden="true"></i> ${a.year}</div>
+      <div class="amend-title">${a.title}</div>
+      <div class="amend-desc">${a.desc}</div>
+    </div>`).join('');
+}
+
+function buildGlossary(){
+  const el=document.getElementById('glossaryList');
+  el.innerHTML=data.glossary.map(g=>`
+    <div class="gl-item">
+      <div class="gl-term">${g.term}</div>
+      <div class="gl-def">${g.def}</div>
+      <div class="gl-sec">${g.sec}</div>
+    </div>`).join('');
+}
+
+function loadQuestion(){
+  const q=data.quiz[currentQ];
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qCounter').textContent=`Question ${currentQ+1} of ${data.quiz.length} | Score: ${score}`;
+  document.getElementById('qResult').style.display='none';
+  document.getElementById('nextBtn').style.display='none';
+  answered=false;
+  document.getElementById('qOptions').innerHTML=q.opts.map((o,i)=>`
+    <button class="q-opt" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('');
+}
+
+function answer(idx){
+  if(answered) return;
+  answered=true;
+  const q=data.quiz[currentQ];
+  const opts=document.querySelectorAll('.q-opt');
+  opts[q.ans].classList.add('correct');
+  if(idx!==q.ans) opts[idx].classList.add('wrong');
+  else score++;
+  const res=document.getElementById('qResult');
+  res.className='q-result '+(idx===q.ans?'result-correct':'result-wrong');
+  res.textContent=(idx===q.ans?'✓ Correct! ':'✗ Incorrect. ')+q.exp;
+  res.style.display='block';
+  document.getElementById('nextBtn').style.display='inline-block';
+  document.getElementById('qCounter').textContent=`Question ${currentQ+1} of ${data.quiz.length} | Score: ${score}`;
+}
+
+function nextQuestion(){
+  currentQ=(currentQ+1)%data.quiz.length;
+  loadQuestion();
+}
+
+function handleSearch(val){
+  const clear=document.getElementById('clearIcon');
+  clear.style.display=val?'block':'none';
+  if(!val){
+    document.getElementById('searchResults').classList.add('hidden');
+    document.getElementById('navTabs').style.display='flex';
+    document.getElementById('tab-'+currentTab).classList.remove('hidden');
+    return;
+  }
+  document.getElementById('navTabs').style.display='flex';
+  ['overview','sections','amendments','glossary','quiz'].forEach(t=>{
+    document.getElementById('tab-'+t).classList.add('hidden');
+  });
+  const q=val.toLowerCase();
+  const results=[];
+  data.sections.forEach(s=>{
+    if((s.sec+s.title+s.body+s.tag).toLowerCase().includes(q)){
+      results.push({type:'Section',label:s.sec+' — '+s.title,desc:s.body.replace(/<[^>]+>/g,'').substring(0,120)+'...'});
+    }
+  });
+  data.glossary.forEach(g=>{
+    if((g.term+g.def+g.sec).toLowerCase().includes(q)){
+      results.push({type:'Glossary',label:g.term,desc:g.def.substring(0,120)+'...'});
+    }
+  });
+  data.amendments.forEach(a=>{
+    if((a.title+a.desc+a.year).toLowerCase().includes(q)){
+      results.push({type:'Amendment',label:a.year+' — '+a.title,desc:a.desc.substring(0,120)+'...'});
+    }
+  });
+  const sr=document.getElementById('searchResults');
+  sr.classList.remove('hidden');
+  if(!results.length){sr.innerHTML='<div class="no-result"><i class="ti ti-search-off" style="font-size:32px;color:#ccc;display:block;margin-bottom:8px"></i>No results found for "'+val+'"</div>';return;}
+  sr.innerHTML=`<div class="section-label" style="margin-bottom:10px">${results.length} result${results.length>1?'s':''} for "${val}"</div>`+
+    results.map(r=>`<div class="gl-item" style="margin-bottom:8px"><div style="font-size:11px;color:#aaa;margin-bottom:4px">${r.type}</div><div class="gl-term">${r.label}</div><div class="gl-def">${r.desc}</div></div>`).join('');
+}
+
+function clearSearch(){
+  document.getElementById('searchInput').value='';
+  handleSearch('');
+}
+
+buildOverview();
+buildSections();
+buildAmendments();
+buildGlossary();
+</script>
